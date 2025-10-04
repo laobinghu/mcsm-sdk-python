@@ -199,7 +199,7 @@ class Instance(Base):
         instance_id: str,
         targetUrl: str,
         title: str,
-        description: str
+        description: str,
     ) -> dict:
         params = {
             "apikey": self.apikey,
