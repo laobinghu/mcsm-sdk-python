@@ -27,7 +27,9 @@ class Users(Base):
         response.raise_for_status()
         return response.json()
 
-    async def create_user(self, username: str, password: str, permission: int = 1) -> dict:
+    async def create_user(
+        self, username: str, password: str, permission: int = 1
+    ) -> dict:
         params = {
             "apikey": self.apikey,
         }
@@ -52,7 +54,7 @@ class Users(Base):
             self.endpoint,
             f"/api/auth",
         )
-        response = await self.client.put(final_url,params=params, data=data)
+        response = await self.client.put(final_url, params=params, data=data)
         response.raise_for_status()
         return response.json()
 
@@ -60,7 +62,7 @@ class Users(Base):
         params = {
             "apikey": self.apikey,
         }
-        
+
         final_url = urljoin(
             self.endpoint,
             f"/api/auth",
