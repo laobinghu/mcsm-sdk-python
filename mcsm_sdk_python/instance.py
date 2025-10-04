@@ -27,7 +27,7 @@ class Instance(Base):
 
         final_url = urljoin(
             self.endpoint,
-            f"/api/service/remote_service_instances",
+            "/api/service/remote_service_instances",
         )
         response = await self.client.get(final_url, params=params)
         response.raise_for_status()
@@ -49,7 +49,7 @@ class Instance(Base):
 
         final_url = urljoin(
             self.endpoint,
-            f"/api/instance",
+            "/api/instance",
         )
         response = await self.client.get(final_url, params=params)
         response.raise_for_status()
@@ -59,7 +59,7 @@ class Instance(Base):
         params = {"apikey": self.apikey, "daemonId": daemonId}
         final_url = urljoin(
             self.endpoint,
-            f"/api/instance",
+            "/api/instance",
         )
         response = await self.client.post(final_url, params=params, data=data)
         response.raise_for_status()
@@ -69,7 +69,7 @@ class Instance(Base):
         params = {"apikey": self.apikey, "daemonId": daemonId}
         final_url = urljoin(
             self.endpoint,
-            f"/api/instance",
+            "/api/instance",
         )
         response = await self.client.post(final_url, params=params, data=data)
         response.raise_for_status()
@@ -82,7 +82,7 @@ class Instance(Base):
         params = {"apikey": self.apikey, "daemonId": daemonId}
         final_url = urljoin(
             self.endpoint,
-            f"/api/auth",
+            "/api/auth",
         )
         response = await self.delete_with_body(final_url, params=params, data=data)
         response.raise_for_status()
@@ -125,7 +125,6 @@ class Instance(Base):
             **({"uuid": instance_id} if not isBatch else {}),
             **({"daemonId": daemonId} if not isBatch else {}),
         }
-        data = [instance_list] if isBatch else []
         final_url = urljoin(
             self.endpoint,
             f"/api/protected_instance/{method}"
@@ -145,7 +144,7 @@ class Instance(Base):
         }
         final_url = urljoin(
             self.endpoint,
-            f"/api/protected_instance/asynchronous",
+            "/api/protected_instance/asynchronous",
         )
         response = await self.client.post(final_url, params=params)
         response.raise_for_status()
@@ -166,7 +165,7 @@ class Instance(Base):
 
         final_url = urljoin(
             self.endpoint,
-            f"/api/protected_instance/command",
+            "/api/protected_instance/command",
         )
         response = await self.client.get(final_url, params=params)
         response.raise_for_status()
@@ -182,12 +181,12 @@ class Instance(Base):
             "apikey": self.apikey,
             "daemonId": daemonId,
             "uuid": instance_id,
-            **({"size": size} if size != None else {}),
+            **({"size": size} if size is not None else {}),
         }
 
         final_url = urljoin(
             self.endpoint,
-            f"/api/protected_instance/outputlog",
+            "/api/protected_instance/outputlog",
         )
         response = await self.client.get(final_url, params=params)
         response.raise_for_status()
@@ -213,7 +212,7 @@ class Instance(Base):
         }
         final_url = urljoin(
             self.endpoint,
-            f"/api/protected_instance/install_instance",
+            "/api/protected_instance/install_instance",
         )
         response = await self.client.post(final_url, params=params, data=data)
         response.raise_for_status()

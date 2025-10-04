@@ -1,8 +1,7 @@
-from abc import ABC, abstractmethod
+from abc import ABC
 from httpx import AsyncClient, Request, Response
 from urllib.parse import urljoin
 from typing import Union
-import json
 
 
 class Base(ABC):

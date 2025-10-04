@@ -16,12 +16,12 @@ class Users(Base):
             "page": page,
             "page_size": page_size,
             **({"userName": userName} if userName != "" else {}),
-            **({"role": role} if role != None else {}),
+            **({"role": role} if role is not None else {}),
         }
 
         final_url = urljoin(
             self.endpoint,
-            f"/api/auth/search",
+            "/api/auth/search",
         )
         response = await self.client.get(final_url, params=params)
         response.raise_for_status()
@@ -40,7 +40,7 @@ class Users(Base):
         }
         final_url = urljoin(
             self.endpoint,
-            f"/api/auth",
+            "/api/auth",
         )
         response = await self.client.post(final_url, params=params, data=data)
         response.raise_for_status()
@@ -52,7 +52,7 @@ class Users(Base):
         }
         final_url = urljoin(
             self.endpoint,
-            f"/api/auth",
+            "/api/auth",
         )
         response = await self.client.put(final_url, params=params, data=data)
         response.raise_for_status()
@@ -65,7 +65,7 @@ class Users(Base):
 
         final_url = urljoin(
             self.endpoint,
-            f"/api/auth",
+            "/api/auth",
         )
         response = await self.delete_with_body(final_url, params=params, data=user_uuid)
         response.raise_for_status()
