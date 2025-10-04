@@ -65,6 +65,6 @@ class Users(Base):
             self.endpoint,
             f"/api/auth",
         )
-        response = await self.client.delete(final_url, params=params, json=user_uuid)
+        response = await self.delete_with_body(final_url, params=params, data=user_uuid)
         response.raise_for_status()
         return response.json()
