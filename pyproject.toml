@@ -1,9 +1,10 @@
 [project]
-name = "mcsm-sdk-python"
+name = "mcsm_sdk_python"
 version = "0.1.0"
 description = "An unoffical SDK for the MCSManager"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "httpx>=0.28.1",
+    "ruff>=0.13.3",
 ]
